@@ -49,8 +49,10 @@ Package layout lives next to the code:
   `next-env.d.ts`, and Payload `types.ts`
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
   [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
-- **gitflic-ci.yaml** — lint → test/build → publish `@cutticat/payload-field-ms` from a tag pipeline
+- **gitflic-ci.yaml** — lint → test/build → publish `@cutticat/payload-field-ms` from a tag pipeline;
+  the npm token comes from the file the team runner mounts, `NPM_TOKEN` is the fallback
 - **pnpm-workspace.yaml** — `packages/*` and dependency permissions: the install scripts of
   `esbuild` and `sharp` and the tsdown agent skills are denied. esbuild comes in through Payload
   (`tsx`) and tsdown, sharp is a playground dependency; both ship prebuilt binaries as optional
-  dependencies, and their scripts only check or rebuild those
+  dependencies, and their scripts only check or rebuild those. `@cutticat/*` skips the one-day
+  `minimumReleaseAge` delay, since our own CI publishes it

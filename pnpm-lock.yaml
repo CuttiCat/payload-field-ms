@@ -247,7 +247,7 @@ importers:
         specifier: ^2.6.7
         version: 2.6.8
       '@cutticat/md-url-map':
-        specifier: ^2.0.1
+        specifier: ^2.1.0
         version: 2.1.0
       '@payloadcms/ui':
         specifier: 3.88.0

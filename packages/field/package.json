@@ -38,7 +38,7 @@
     "test:watch": "node --test --watch \"./tests/**/*.test.ts\"",
     "test:coverage": "node --test --experimental-test-coverage \"./tests/**/*.test.ts\"",
     "prepack": "md-url-map pack",
-    "postpack": "git checkout -- README.md"
+    "postpack": "md-url-map restore"
   },
   "dependencies": {
     "@cutticat/ms": "^1.1.0",
@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",
-    "@cutticat/md-url-map": "^2.0.1",
+    "@cutticat/md-url-map": "^2.1.0",
     "@payloadcms/ui": "3.88.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.2.14",
