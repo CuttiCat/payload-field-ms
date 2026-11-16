@@ -1,0 +1,44 @@
+# Playground structure
+
+> File and directory organization of `@cutticat/payload-field-ms-dev` (`packages/dev`).
+
+## Contents
+
+- [Overview](#overview)
+- [Package directory](#package-directory)
+- [Configuration](#configuration)
+
+## Overview
+
+Private Next.js + Payload 3 app. It depends on `@cutticat/payload-field-ms` via `workspace:*`
+and loads the built package from `packages/field/dist`.
+
+## Package directory
+
+- `packages/dev/`
+  - `src/`
+    - `app/(payload)/` — admin UI and REST (`/api/[...slug]`)
+      - `admin/importMap.js` — Payload import map (generated)
+      - `admin/[[...segments]]/` — admin catch-all
+    - `app/(frontend)/` — redirects `/` to `/admin`
+    - `payload/`
+      - `config.ts` — SQLite, Users, Samples, Durations global
+      - `collections/` — `Users` (auth), `Samples` (list cell)
+      - `globals/` — `Durations` (single and `hasMany` durations, plus temporary stock
+        number fields)
+      - `types.ts` — generated Payload types
+    - `lib/paths.ts` — `src/`, `data/`
+  - `data/` — SQLite (`payload.db`, gitignored)
+  - `next.config.ts` — `withPayload`
+  - `tsconfig.json` — `@/*` → `./src/*`, `@payload-config` → `src/payload/config.ts`
+  - `.next/` — Next cache (gitignored)
+  - `documents/` — this file and SCRIPTS
+  - `README.md`
+  - `package.json`
+
+## Configuration
+
+- **src/payload/config.ts** — every Payload admin language, global `durations`, collection
+  `samples`; admin user is created on first boot
+- **tsconfig.json** — Next `jsx: react-jsx`; `next-env.d.ts` excluded so `tsc --noEmit` does not
+  need `.next`
