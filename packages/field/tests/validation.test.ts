@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import type { NumberFieldValidation } from "payload"
-import { createDurationValidation, dropUnparsedFromDraft } from "@/validation.js"
+import { createDurationValidation, dropUnparsedFromDraft } from "#/validation.ts"
 
 const day = 86_400_000
 

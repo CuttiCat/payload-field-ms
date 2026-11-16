@@ -150,7 +150,7 @@ years.
 
 ## Requirements
 
-- Node.js >= 22.18.0
-- pnpm >= 10.17.0 for development
+- Node.js >= 24.14.0
+- pnpm >= 12.21.0 for development
 - Payload >= 3.80 and < 4
 - React >= 19

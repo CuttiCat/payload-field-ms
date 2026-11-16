@@ -1,9 +1,7 @@
 import { defineConfig } from "tsdown"
 
 const shared = {
-  format: "esm",
   dts: true,
-  clean: true,
   tsconfig: "./tsconfig.build.json",
   unbundle: true,
   checks: {

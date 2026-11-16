@@ -36,7 +36,6 @@ Package layout lives next to the code:
   - `.markdownlint.json`
   - `.editorconfig`
   - `.gitignore`
-  - `.cursorignore`
   - `.gitattributes`
   - `.vscode/`
     - `settings.json`
@@ -46,9 +45,12 @@ Package layout lives next to the code:
 
 ## Configuration
 
-- **biome.json** — lint and format at the git root; ignores generated `importMap.js`,
+- **biome.json** — lint and format at the git root (Markdown formatter off); ignores generated `importMap.js`,
   `next-env.d.ts`, and Payload `types.ts`
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
   [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
 - **gitflic-ci.yaml** — lint → test/build → publish `@cutticat/payload-field-ms` from a tag pipeline
-- **pnpm-workspace.yaml** — `packages/*`
+- **pnpm-workspace.yaml** — `packages/*` and dependency permissions: the install scripts of
+  `esbuild` and `sharp` and the tsdown agent skills are denied. esbuild comes in through Payload
+  (`tsx`) and tsdown, sharp is a playground dependency; both ship prebuilt binaries as optional
+  dependencies, and their scripts only check or rebuild those

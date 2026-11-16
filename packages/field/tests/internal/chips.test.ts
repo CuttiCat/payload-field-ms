@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { chipOf, textOfChip } from "@/internal/chips.js"
+import { chipOf, textOfChip } from "#/internal/chips.ts"
 
 test("chipOf carries the text and a key unique by position", () => {
   const first = chipOf("1d", 0)

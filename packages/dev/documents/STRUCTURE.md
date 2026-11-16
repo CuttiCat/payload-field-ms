@@ -40,5 +40,6 @@ and loads the built package from `packages/field/dist`.
 
 - **src/payload/config.ts** — every Payload admin language, global `durations`, collection
   `samples`; admin user is created on first boot
-- **tsconfig.json** — Next `jsx: react-jsx`; `next-env.d.ts` excluded so `tsc --noEmit` does not
-  need `.next`
+- **tsconfig.json** — TypeScript 6 (Next.js needs the TypeScript JS API); paths without
+  `baseUrl`, which TypeScript 6 deprecates; Next `jsx: react-jsx`; `next-env.d.ts` excluded so
+  `tsc --noEmit` does not need `.next`

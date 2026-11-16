@@ -1,7 +1,7 @@
 import { type FieldHookArgs, type NumberFieldValidation, validations } from "payload"
 import { ms } from "@cutticat/ms"
 import type { FullyUndefinable } from "@cutticat/types"
-import { isDuration } from "./internal/durations.js"
+import { isDuration } from "./internal/durations.ts"
 
 /** Options of {@link createDurationValidation}. */
 export type CreateDurationValidationOptions = FullyUndefinable<{

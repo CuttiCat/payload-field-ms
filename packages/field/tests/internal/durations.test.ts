@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { isDuration, itemsOf, textsMatch, textsOf, valueOfText } from "@/internal/durations.js"
+import { isDuration, itemsOf, textsMatch, textsOf, valueOfText } from "#/internal/durations.ts"
 
 const day = 86_400_000
 

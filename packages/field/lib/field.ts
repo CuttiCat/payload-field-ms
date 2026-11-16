@@ -1,6 +1,6 @@
 import type { NumberField, NumberFieldValidation } from "payload"
 import type { DistributiveOmit, FullyUndefinable } from "@cutticat/types"
-import { createDurationValidation, dropUnparsedFromDraft } from "./validation.js"
+import { createDurationValidation, dropUnparsedFromDraft } from "./validation.ts"
 
 /** Import-map path of the admin input. */
 const fieldComponent = "@cutticat/payload-field-ms/client#DurationField"

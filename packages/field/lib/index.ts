@@ -5,5 +5,5 @@
  *
  * @packageDocumentation
  */
-export * from "./field.js"
-export * from "./validation.js"
+export * from "./field.ts"
+export * from "./validation.ts"

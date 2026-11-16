@@ -3,7 +3,7 @@
 import { DefaultCell } from "@payloadcms/ui"
 import type { DefaultCellComponentProps, NumberFieldClient } from "payload"
 import type { FC } from "react"
-import { textsOf } from "../internal/durations.js"
+import { textsOf } from "../internal/durations.ts"
 
 /**
  * List-view cell of {@link durationField}: Payload's default cell with the stored durations in

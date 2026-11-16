@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import type { FieldHook } from "payload"
-import { type DurationFieldOptions, durationField } from "@/field.js"
+import { type DurationFieldOptions, durationField } from "#/field.ts"
 
 const day = 86_400_000
 
@@ -109,9 +109,17 @@ test("durationField runs a custom validate after the duration checks", () => {
 test("durationField drops unparsed text on a draft save Payload does not validate", () => {
   const field = durationField({ name: "timeoutMs" })
   const many = durationField({ name: "remindersMs", hasMany: true })
-  const run = (hooks: typeof field.hooks, data: object, value: unknown, previousValue?: unknown) =>
+  const run = (
+    hooks: typeof field.hooks,
+    data: object,
+    value: unknown,
+    previousValue?: unknown
+  ) => {
+    const hook = hooks?.beforeChange?.[0]
+    assert.ok(hook)
     // biome-ignore lint/suspicious/noExplicitAny: Payload's hook arguments, reduced to what is read
-    (hooks?.beforeChange?.[0] as any)({ data, previousValue, value })
+    return (hook as any)({ data, previousValue, value })
+  }
   const draft = { _status: "draft" }
 
   assert.equal(run(field.hooks, draft, { text: "soon" }, day), day)

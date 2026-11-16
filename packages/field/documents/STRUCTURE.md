@@ -32,7 +32,7 @@ and carries `"use client"`.
     - `internal/` — not exported from the package
       - `durations.ts` — text to milliseconds and back, field value items; server and client
       - `chips.ts` — chips of Payload's text input, from text and back
-  - `tests/` — tests mirroring `lib/`
+  - `tests/` — tests mirroring `lib/` (Node.js test runner, native type stripping)
     - `field.test.ts` — config, validation, draft hook as `durationField` wires them
     - `validation.test.ts` — the validation and the hook used on their own
     - `internal/durations.test.ts`, `internal/chips.test.ts`
@@ -52,8 +52,12 @@ Workspace layout, lint, and CI live at the git root. See
 
 ## Configuration
 
-- **tsconfig.json** — TypeScript for `lib/` and `tests/`; path alias `@/*` → `./lib/*`;
-  JSX for the admin component
-- **tsconfig.build.json** — extends tsconfig, `lib/` only for production build
+- **package.json** `imports` — subpath import `#/*` → `./lib/*`; tests import the code under
+  test through it (`lib/` uses relative imports)
+- **tsconfig.json** — TypeScript 7 for `lib/` and `tests/`; `.ts` import extensions and erasable
+  syntax only, so Node.js runs the sources as is; JSX for the admin components; `lib` matches the
+  `engines.node` floor plus `dom`
+- **tsconfig.build.json** — extends tsconfig, `lib/` only for production build, with
+  `isolatedDeclarations`
 - **tsdown.config.ts** — two entries with sibling outputs, so one build's clean does not wipe
   the other: `lib/index.ts` → `dist/field/`, `lib/client/index.ts` → `dist/client/`

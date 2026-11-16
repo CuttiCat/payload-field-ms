@@ -6,8 +6,8 @@ import { mergeFieldStyles } from "@payloadcms/ui/shared"
 import type { NumberFieldClientComponent } from "payload"
 import { type ChangeEvent, useCallback, useEffect, useMemo, useState } from "react"
 import { omitUndefined } from "@cutticat/objects"
-import { chipOf, textOfChip } from "../internal/chips.js"
-import { type DurationItem, textsMatch, textsOf, valueOfText } from "../internal/durations.js"
+import { chipOf, textOfChip } from "../internal/chips.ts"
+import { type DurationItem, textsMatch, textsOf, valueOfText } from "../internal/durations.ts"
 
 /**
  * Form value: milliseconds, an array of them with `hasMany`, or `null` when empty. Text that
