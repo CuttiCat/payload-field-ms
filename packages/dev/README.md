@@ -22,8 +22,8 @@ Open [http://localhost:3000/admin](http://localhost:3000/admin). Sign in with `d
 `devdevdev`. **Durations** has one value, a chip list, and two temporary stock number fields.
 **Samples** is the list view for the duration cell.
 
-The app loads the field from `packages/field/dist` (`workspace:*`). Rebuild the field after
-you change `lib/` if Next is already running.
+The app loads the field from an injected copy of `packages/field`, which pnpm refreshes after
+`pnpm run build`. Rebuild the field after you change `lib/`, then restart Next if it is running.
 
 ## Documentation
 

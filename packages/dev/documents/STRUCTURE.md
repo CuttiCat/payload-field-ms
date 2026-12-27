@@ -11,7 +11,8 @@
 ## Overview
 
 Private Next.js + Payload 3 app. It depends on `@cutticat/payload-field-ms` via `workspace:*`
-and loads the built package from `packages/field/dist`.
+as an injected copy of `packages/field`, built output included (see
+[Configuration](#configuration)).
 
 ## Package directory
 
@@ -40,6 +41,9 @@ and loads the built package from `packages/field/dist`.
 
 - **src/payload/config.ts** — every Payload admin language, global `durations`, collection
   `samples`; admin user is created on first boot
+- **package.json** `dependenciesMeta` — the field is injected: with a plain workspace link it would
+  load its own TypeScript 7 build of `@payloadcms/ui`, the admin would run two copies of it, and the
+  field components would find the admin context empty and fail
 - **tsconfig.json** — TypeScript 6 (Next.js needs the TypeScript JS API); paths without
   `baseUrl`, which TypeScript 6 deprecates; Next `jsx: react-jsx`; `next-env.d.ts` excluded so
   `tsc --noEmit` does not need `.next`

@@ -189,7 +189,7 @@ importers:
     dependencies:
       '@cutticat/payload-field-ms':
         specifier: workspace:*
-        version: link:../field
+        version: file:packages/field(@payloadcms/ui@3.88.0(@types/react@19.3.0)(monaco-editor@0.57.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@6.0.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@6.0.3))(payload@3.88.0(graphql@16.14.2)(typescript@6.0.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@payloadcms/db-sqlite':
         specifier: 3.88.0
         version: 3.88.0(payload@3.88.0(graphql@16.14.2)(typescript@6.0.3))
@@ -220,6 +220,9 @@ importers:
       sharp:
         specifier: 0.34.5
         version: 0.34.5
+    dependenciesMeta:
+      '@cutticat/payload-field-ms':
+        injected: true
     devDependencies:
       '@types/node':
         specifier: ^24.19.2
@@ -416,6 +419,15 @@ packages:
   '@cutticat/objects@4.1.0':
     resolution: {integrity: sha512-rxrUjZGnp1rNZ0KcXKpQ8SgZUp3Y2fW3Mdxn4PYtJmJpbhx8wT0QBAsx6cJDD9X97vyNjGFrmGPlqhPZJiGqtg==}
     engines: {node: '>=22.18.0'}
+
+  '@cutticat/payload-field-ms@file:packages/field':
+    resolution: {directory: packages/field, type: directory}
+    engines: {node: '>=24.14.0'}
+    peerDependencies:
+      '@payloadcms/ui': '>=3.80.0 <4.0.0'
+      payload: '>=3.80.0 <4.0.0'
+      react: '>=19.0.0'
+      react-dom: '>=19.0.0'
 
   '@cutticat/text@1.1.1':
     resolution: {integrity: sha512-bmTqUpLeb94W4XYflabq51uGeaK6yAYpdrcKN7r4epTTsQPjqVimyql+DGh3TnNDzH5Z8Tn54DzXmsCHtlfmGg==}
@@ -2079,6 +2091,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -3191,6 +3204,16 @@ snapshots:
   '@cutticat/objects@4.1.0':
     dependencies:
       '@cutticat/types': 2.1.0
+
+  '@cutticat/payload-field-ms@file:packages/field(@payloadcms/ui@3.88.0(@types/react@19.3.0)(monaco-editor@0.57.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@6.0.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@6.0.3))(payload@3.88.0(graphql@16.14.2)(typescript@6.0.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+    dependencies:
+      '@cutticat/ms': 1.1.0
+      '@cutticat/objects': 4.1.0
+      '@cutticat/types': 2.1.0
+      '@payloadcms/ui': 3.88.0(@types/react@19.3.0)(monaco-editor@0.57.0)(next@16.3.0(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(sass@1.77.4))(payload@3.88.0(graphql@16.14.2)(typescript@6.0.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(typescript@6.0.3)
+      payload: 3.88.0(graphql@16.14.2)(typescript@6.0.3)
+      react: 19.2.6
+      react-dom: 19.2.6(react@19.2.6)
 
   '@cutticat/text@1.1.1':
     dependencies:
